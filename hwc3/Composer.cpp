@@ -80,6 +80,7 @@ ndk::ScopedAStatus Composer::getCapabilities(std::vector<Capability>* caps) {
   }
 
   caps->emplace_back(Capability::LAYER_LIFECYCLE_BATCH_COMMAND);
+  caps->emplace_back(Capability::BOOT_DISPLAY_CONFIG);
 
   return ndk::ScopedAStatus::ok();
 }

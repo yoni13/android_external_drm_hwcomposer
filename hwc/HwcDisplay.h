@@ -98,6 +98,10 @@ class HwcDisplay {
 
   auto GetDisplayConfigs() const -> std::vector<HwcDisplayConfig>;
 
+  auto GetPreferredConfigId() const -> ConfigId {
+    return configs_.preferred_config_id;
+  }
+
   // Get the config representing the mode that has been committed to KMS.
   auto GetCurrentConfig() const -> const HwcDisplayConfig *;
 

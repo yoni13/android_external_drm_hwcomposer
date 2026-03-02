@@ -1323,23 +1323,41 @@ ndk::ScopedAStatus ComposerClient::setActiveConfigWithConstraints(
   }
 }
 
-ndk::ScopedAStatus ComposerClient::setBootDisplayConfig(
-    int64_t /*display_handle*/, int32_t /*config*/) {
+ndk::ScopedAStatus ComposerClient::setBootDisplayConfig(int64_t display_handle,
+                                                        int32_t /*config*/) {
   DEBUG_FUNC();
-  return ToBinderStatus(hwc3::Error::kUnsupported);
+  const std::unique_lock lock(hwc_->GetResMan().GetMainLock());
+  if (GetDisplay(display_handle) == nullptr) {
+    return ToBinderStatus(hwc3::Error::kBadDisplay);
+  }
+  /* Not implemented: persistence across reboots */
+  return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus ComposerClient::clearBootDisplayConfig(
-    int64_t /*display_handle*/) {
+    int64_t display_handle) {
   DEBUG_FUNC();
-  return ToBinderStatus(hwc3::Error::kUnsupported);
+  const std::unique_lock lock(hwc_->GetResMan().GetMainLock());
+  if (GetDisplay(display_handle) == nullptr) {
+    return ToBinderStatus(hwc3::Error::kBadDisplay);
+  }
+  /* Not implemented: persistence across reboots */
+  return ndk::ScopedAStatus::ok();
 }
 
 ndk::ScopedAStatus ComposerClient::getPreferredBootDisplayConfig(
-    int64_t /*display_handle*/, int32_t* /*config*/) {
+    int64_t display_handle, int32_t* config) {
   DEBUG_FUNC();
-  return ToBinderStatus(hwc3::Error::kUnsupported);
+  const std::unique_lock lock(hwc_->GetResMan().GetMainLock());
+  HwcDisplay* display = GetDisplay(display_handle);
+  if (display == nullptr) {
+    return ToBinderStatus(hwc3::Error::kBadDisplay);
+  }
+
+  *config = display->GetPreferredConfigId();
+  return ndk::ScopedAStatus::ok();
 }
+
 
 ndk::ScopedAStatus ComposerClient::setAutoLowLatencyMode(int64_t display_handle,
                                                          bool /*on*/) {
